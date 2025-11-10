@@ -74,6 +74,11 @@ class NWSAlertsApp {
             this.clearLocalAlerts();
         });
 
+        // Mobile toggle for sidebar
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            this.toggleMobileSidebar();
+        });
+
         // Modal close functionality
         const modal = document.getElementById('modal');
         const closeBtn = document.getElementsByClassName('close')[0];
@@ -87,6 +92,22 @@ class NWSAlertsApp {
                 modal.style.display = 'none';
             }
         };
+    }
+
+    toggleMobileSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('mobileToggle');
+
+        sidebar.classList.toggle('mobile-open');
+
+        // Update button icon
+        if (sidebar.classList.contains('mobile-open')) {
+            toggle.textContent = '✕';
+            toggle.setAttribute('aria-label', 'Close alerts panel');
+        } else {
+            toggle.textContent = '📋';
+            toggle.setAttribute('aria-label', 'Open alerts panel');
+        }
     }
 
     async fetchAlerts(url = 'https://api.weather.gov/alerts/active', isLocalFetch = false) {
