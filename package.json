@@ -1,0 +1,15 @@
+{
+  "name": "nws-warnings",
+  "version": "1.0.0",
+  "description": "A website to display NWS weather alerts on a Leaflet map",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server --port=8080"
+  },
+  "keywords": ["nws", "weather", "alerts", "leaflet", "map"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWS Weather Alerts</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🌩️ National Weather Service Alerts</h1>
+        <div class="controls">
+            <button id="refreshBtn">🔄 Refresh Alerts</button>
+            <button id="locateBtn">📍 My Location</button>
+            <select id="stateFilter">
+                <option value="">All States</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside id="sidebar">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Alerts:</span>
+                    <span id="totalAlerts" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Last Updated:</span>
+                    <span id="lastUpdated" class="stat-value">Never</span>
+                </div>
+            </div>
+
+            <div class="legend">
+                <h3>Alert Severity</h3>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ff0000;"></span>
+                    <span>Extreme</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ff8c00;"></span>
+                    <span>Severe</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ffd700;"></span>
+                    <span>Moderate</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #4169e1;"></span>
+                    <span>Minor</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #808080;"></span>
+                    <span>Unknown</span>
+                </div>
+            </div>
+
+            <!-- Local Alerts Section -->
+            <div id="localAlertsSection" class="local-alerts-section" style="display: none;">
+                <div class="section-header">
+                    <h3>📍 Your Location Alerts</h3>
+                    <button id="clearLocationBtn" class="clear-btn">✕ Clear</button>
+                </div>
+                <div id="localAlertsList" class="local-alerts-list"></div>
+            </div>
+
+            <!-- All Alerts Section -->
+            <div class="all-alerts-section">
+                <h3 id="allAlertsHeader">All Alerts</h3>
+                <div id="alertsList" class="alerts-list">
+                    <p class="loading">Loading alerts...</p>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <!-- Alert Details Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
